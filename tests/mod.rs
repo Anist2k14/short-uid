@@ -1,7 +1,7 @@
 #[cfg(test)]
 mod test {
     use short_uid::ShortUID;
-    use uuid::{Uuid, uuid};
+    use uuid::Uuid;
 
     use std::time::Instant;
 
