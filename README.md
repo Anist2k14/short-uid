@@ -28,8 +28,7 @@ Where:
 - `-` is a visual separator.
 
 Each identifier contains:
-- 9 decimal digits
-- 2 additional decimal digits
+- 11 decimal digits
 - 5 lowercase letters
 
 The format provides:
@@ -58,18 +57,13 @@ The compact representation can significantly reduce memory consumption in applic
 use short_uid::ShortUID;
 
 fn main() {
-    let id = ShortUID::generate();
+    let id = ShortUID:new();
 
     // Human-readable representation
     println!("ID: {id}");
 
     // Binary representation
     let bytes: [u8; 8] = id.as_bytes();
-
-    // Parse from a string
-    let parsed = ShortUID::new(&id.to_string()).unwrap();
-
-    assert_eq!(id, parsed);
 
     // Optional identifiers
     let optional: Option<ShortUID> = Some(id);
