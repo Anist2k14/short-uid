@@ -13,21 +13,6 @@ impl SuID {
     const LETTERS_BASE: u64 = 26;
     const LETTERS_COMBINATIONS: u64 = Self::LETTERS_BASE.pow(Self::LETTERS_COUNT as u32);
 
-    #[deprecated(
-        since = "0.1.1",
-        note = "Use `new()` instead of `new_v1`. `new_v1` used to be `new()`. The new version of `new()` is fully compatible and much faster ~3,5x than the previous one."
-    )]
-    pub fn new_v1() -> Self {
-        let mut rng = rand::rng();
-
-        let number = rng.random_range(1..=Self::NUMBER_MAX);
-
-        let letters = (0..Self::LETTERS_COUNT).fold(0_u64, |n, _| {
-            n * Self::LETTERS_BASE + rng.random_range(0..Self::LETTERS_BASE)
-        });
-
-        Self(NonZeroU64::new(encode(number, letters)).unwrap())
-    }
     /// Generates new SuID (Short unique ID)
     ///
     /// - Generate random unique 16-char 64b ID with ~1,188,137,600,000,000,000 diferent possibilities

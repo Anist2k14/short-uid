@@ -9,12 +9,6 @@ fn benchmark_generation(c: &mut Criterion) {
             std::hint::black_box(Uuid::new_v4());
         });
     });
-    c.bench_function("ShortUID", |b| {
-        b.iter(|| {
-            #[allow(deprecated)]
-            std::hint::black_box(SuID::new_v1());
-        });
-    });
     c.bench_function("SUID v2", |b| {
         b.iter(|| {
             std::hint::black_box(SuID::new());
