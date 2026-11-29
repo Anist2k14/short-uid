@@ -15,6 +15,11 @@ fn benchmark_generation(c: &mut Criterion) {
             std::hint::black_box(ShortUID::new());
         });
     });
+    c.bench_function("SUID v2", |b| {
+        b.iter(|| {
+            std::hint::black_box(ShortUID::new_v2());
+        });
+    });
 }
 
 criterion_group!(benches, benchmark_generation);

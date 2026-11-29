@@ -26,6 +26,11 @@ mod test {
                 let _suid = ShortUID::new();
             }
         });
+        measure("SUID v2 (1M)", || {
+            for _ in 0..1_000_000 {
+                let _suid = ShortUID::new_v2();
+            }
+        });
 
         measure("UUID v4 into Vec (1M)", || {
             let mut array = vec![];
@@ -39,6 +44,14 @@ mod test {
             for _ in 0..1_000_000 {
                 array.push(ShortUID::new());
             }
+            println!("{:?}", &array[0..10]);
+        });
+        measure("SUID v2 into Vec (1M)", || {
+            let mut array = vec![];
+            for _ in 0..1_000_000 {
+                array.push(ShortUID::new_v2());
+            }
+            println!("{:?}", &array[0..10]);
         });
     }
 }

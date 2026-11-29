@@ -11,7 +11,6 @@ impl ShortUID {
 
     const LETTERS_COUNT: usize = 5;
     const LETTERS_BASE: u64 = 26;
-    // const LETTERS_SPACE: u64 = 11_881_376; // 26^5
 
     pub fn new() -> Self {
         let mut rng = rand::rng();
@@ -21,6 +20,16 @@ impl ShortUID {
         let letters = (0..Self::LETTERS_COUNT).fold(0_u64, |n, _| {
             n * Self::LETTERS_BASE + rng.random_range(0..Self::LETTERS_BASE)
         });
+
+        Self(NonZeroU64::new(encode(number, letters)).unwrap())
+    }
+
+    pub fn new_v2() -> Self {
+        let mut rng = rand::rng();
+        let value = rng.random_range(0..1_188_137_600_000_000_000_u64);
+
+        let letters = value % 26_u64.pow(5);
+        let number = value / 26_u64.pow(5);
 
         Self(NonZeroU64::new(encode(number, letters)).unwrap())
     }
@@ -53,9 +62,7 @@ impl ShortUID {
             return None;
         }
 
-        Some(Self(
-            NonZeroU64::new(encode(number, letters)).unwrap(),
-        ))
+        Some(Self(NonZeroU64::new(encode(number, letters)).unwrap()))
     }
     pub fn as_u64(&self) -> u64 {
         self.0.get()
