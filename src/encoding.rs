@@ -1,3 +1,4 @@
+/// 26 ASCII lowercase letters, 5 possitions > 26^5 = 11_881_376
 const LETTERS_SPACE: u64 = 11_881_376;
 
 const NUMBER_BITS: u32 = 37;
