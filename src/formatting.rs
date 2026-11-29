@@ -1,8 +1,8 @@
-use super::ShortUID;
+use super::SuID;
 use super::encoding::decode;
 use std::fmt;
 
-impl fmt::Display for ShortUID {
+impl fmt::Display for SuID {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let (number, mut letters) = decode(self.as_u64());
 
@@ -13,16 +13,14 @@ impl fmt::Display for ShortUID {
             letters /= 26;
         }
 
-        let n = format!("{number:11}");
-
         write!(
             f,
-            "{}{}-{}{}-{}",
-            &n[0..2],
+            "{:02}{}-{:04}{}-{:05}",
+            number / 1_000_000_000,
             String::from_iter(&chars[0..3]),
-            &n[2..6],
+            number / 100_000 % 10_000,
             String::from_iter(&chars[3..5]),
-            &n[6..11]
+            number % 100_000
         )
     }
 }

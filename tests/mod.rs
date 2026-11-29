@@ -1,9 +1,9 @@
 #[cfg(test)]
 mod test {
-    use short_uid::ShortUID;
+    use short_uid::SuID;
     use uuid::Uuid;
 
-    use std::{array, time::Instant};
+    use std::time::Instant;
 
     fn measure<F: FnOnce()>(name: &str, f: F) {
         let start = Instant::now();
@@ -23,12 +23,12 @@ mod test {
 
         measure("ShortUID (1M)", || {
             for _ in 0..1_000_000 {
-                let _suid = ShortUID::new();
+                let _suid = SuID::new_v1();
             }
         });
         measure("SUID v2 (1M)", || {
             for _ in 0..1_000_000 {
-                let _suid = ShortUID::new_v2();
+                let _suid = SuID::new();
             }
         });
 
@@ -42,16 +42,20 @@ mod test {
         measure("ShortUID into Vec (1M)", || {
             let mut array = vec![];
             for _ in 0..1_000_000 {
-                array.push(ShortUID::new());
+                array.push(SuID::new_v1());
             }
-            println!("{:?}", &array[0..10]);
+            for &id in &array[0..10] {
+                println!("{id}");
+            }
         });
         measure("SUID v2 into Vec (1M)", || {
             let mut array = vec![];
             for _ in 0..1_000_000 {
-                array.push(ShortUID::new_v2());
+                array.push(SuID::new());
             }
-            println!("{:?}", &array[0..10]);
+            for &id in &array[0..10] {
+                println!("{id}");
+            }
         });
     }
 }
