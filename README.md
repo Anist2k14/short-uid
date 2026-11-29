@@ -8,13 +8,36 @@
 ## Key-features
 
 - **8 bytes per identifier** – compact `u64` representation.
-- **Zero-cost `Option`** – `Option<ShortUID>` occupies exactly 8 bytes thanks to Rust's niche optimization.
+- **Zero-cost `Option`** – `Option<SuID>` occupies exactly 8 bytes thanks to Rust's niche optimization.
 - **1.188 quintillion possible identifiers** – a large identifier space for devices, users, entities, and other resources.
 - **Human-readable format** – identifiers can be represented as a fixed-length string.
 - **No per-identifier heap allocation** – identifiers are stored directly as integers.
 - **`Copy`, `Clone`, `Hash`, `Eq`** – convenient integration with Rust collections and data structures.
 - **Lightweight** – designed for memory-constrained and performance-sensitive applications.
 
+## Example
+
+```rust
+use short_uid::SuID;
+
+fn main() {
+    let id = SuID:new();
+
+    // Human-readable representation
+    println!("ID: {id}");
+
+    // Binary representation
+    let bytes: [u8; 8] = id.as_bytes();
+
+    // Optional identifiers
+    let optional: Option<SuID> = Some(id);
+
+    assert_eq!(
+        std::mem::size_of::<Option<SuID>>(),
+        8
+    );
+}
+```
 
 ## Identifier Format
 
@@ -44,36 +67,13 @@ possible combinations, minus the single reserved zero representation used by `No
 
 | Type | Memory |
 |---|---:|
-| `ShortUID` | 8 bytes |
-| `Option<ShortUID>` | 8 bytes |
+| `SuID` | 8 bytes |
+| `Option<SuID>` | 8 bytes |
 | `Uuid` | 16 bytes |
 | `Option<Uuid>` | Typically 17 bytes |
 
 The compact representation can significantly reduce memory consumption in applications managing millions of entities.
 
-## Example
-
-```rust
-use short_uid::ShortUID;
-
-fn main() {
-    let id = ShortUID:new();
-
-    // Human-readable representation
-    println!("ID: {id}");
-
-    // Binary representation
-    let bytes: [u8; 8] = id.as_bytes();
-
-    // Optional identifiers
-    let optional: Option<ShortUID> = Some(id);
-
-    assert_eq!(
-        std::mem::size_of::<Option<ShortUID>>(),
-        8
-    );
-}
-```
 
 ## Performance Philosophy
 
@@ -89,15 +89,15 @@ It is intended for systems where identifier overhead matters, especially when id
 
 ## Security Considerations
 
-`ShortUID` is designed for compact identification, not cryptographic security.
+`SuID` is designed for compact identification, not cryptographic security.
 
-- It must not be used as an authentication token, access credential, session secret, or cryptographic key.
+- It's not recomended as an authentication token, access credential, session secret, or cryptographic key.
 - Generated identifiers are not guaranteed to be unpredictable or globally unique.
 - Random generation alone does not provide a security guarantee.
 - Applications requiring strict uniqueness must implement collision detection.
 - Applications requiring cryptographic security should use dedicated cryptographically secure tokens or identifiers designed for that purpose.
 
-`ShortUID` should be treated as an identifier, not as a security mechanism.
+`SuID` should be treated as an identifier, not as a security mechanism.
 
 ## Collision Considerations
 
