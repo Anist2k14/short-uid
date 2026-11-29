@@ -7,6 +7,14 @@ description = "Compact 64-bit identifiers with human-readable encoding."
 readme = "README.md"
 keywords = ["uid", "uuid", "identifier", "short"]
 categories = ["encoding", "data-structures"]
+repository = "https://github.com/Anist2k14/short-uid"
+homepage = "https://github.com/Anist2k14/short-uid"
+documentation = "https://docs.rs/short-uid"
+exclude = [
+    ".github/",
+    "TODO.md",
+    "benches/results.md",
+]
 
 [dependencies]
 rand = "0.10.4"
