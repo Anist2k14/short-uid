@@ -9,5 +9,12 @@ readme = "README.md"
 [dependencies]
 rand = "0.10.4"
 
+
 [dev-dependencies]
 uuid = { version = "1", features = ["v4"] }
+criterion = "0.8"
+
+
+[[bench]]
+name = "generation"
+harness = false
