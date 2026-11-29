@@ -1,6 +1,6 @@
 use criterion::{Criterion, criterion_group, criterion_main};
 
-use short_uid::ShortUID;
+use short_uid::SuID;
 use uuid::Uuid;
 
 fn benchmark_generation(c: &mut Criterion) {
@@ -12,7 +12,12 @@ fn benchmark_generation(c: &mut Criterion) {
 
     c.bench_function("ShortUID", |b| {
         b.iter(|| {
-            std::hint::black_box(ShortUID::new());
+            std::hint::black_box(SuID::new_v1());
+        });
+    });
+    c.bench_function("SUID v2", |b| {
+        b.iter(|| {
+            std::hint::black_box(SuID::new());
         });
     });
 }
