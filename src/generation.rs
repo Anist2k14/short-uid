@@ -11,6 +11,7 @@ impl SuID {
 
     const LETTERS_COUNT: usize = 5;
     const LETTERS_BASE: u64 = 26;
+    const LETTERS_COMBINATIONS: u64 = Self::LETTERS_BASE.pow(Self::LETTERS_COUNT as u32);
 
     #[deprecated(
         since = "0.1.1",
@@ -27,10 +28,18 @@ impl SuID {
 
         Self(NonZeroU64::new(encode(number, letters)).unwrap())
     }
-
+    /// Generates new SuID (Short unique ID)
+    ///
+    /// - Generate random unique 16-char 64b ID with ~1,188,137,600,000,000,000 diferent possibilities
+    ///
+    /// # Returns [`SuID`] in format NNlll-NNNNll-NNNNN
+    /// - N - number
+    /// - l - lowercase letter
     pub fn new() -> Self {
         let mut rng = rand::rng();
-        let value = rng.random_range(1..1_188_137_600_000_000_000_u64);
+        let value = rng.random_range(
+            Self::LETTERS_COMBINATIONS..(Self::NUMBER_MAX + 1) * Self::LETTERS_COMBINATIONS,
+        );
 
         let letters = value % 26_u64.pow(5);
         let number = value / 26_u64.pow(5);
@@ -54,15 +63,17 @@ impl SuID {
             return None;
         }
 
-        let number = [b[0], b[1], b[6], b[7], b[8], b[9], b[13], b[14], b[15]]
-            .iter()
-            .fold(0_u64, |n, &d| n * 10 + (d - b'0') as u64);
+        let number = [
+            b[0], b[1], b[6], b[7], b[8], b[9], b[13], b[14], b[15], b[16], b[17],
+        ]
+        .iter()
+        .fold(0_u64, |n, &d| n * 10 + (d - b'0') as u64);
 
         let letters = [b[2], b[3], b[4], b[10], b[11]]
             .iter()
             .fold(0_u64, |n, &c| n * 26 + (c - b'a') as u64);
 
-        if number == 0 {
+        if number == 0 || number > Self::NUMBER_MAX {
             return None;
         }
 
