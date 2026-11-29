@@ -1,0 +1,19 @@
+
+name: Validate production PR
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-source:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check source branch
+        run: |
+          if [ "${{ github.head_ref }}" != "pre-prod" ]; then
+            echo "Only Pre-prod can be merged into main."
+            exit 1
+          fi
