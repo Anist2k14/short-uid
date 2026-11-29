@@ -88,6 +88,12 @@ impl SuID {
     }
 
     pub fn number(&self) -> u64 {
-        decode(self.0.get()).0 as u64
+        decode(self.0.get()).0
+    }
+}
+
+impl Default for SuID {
+    fn default() -> Self {
+        Self::new()
     }
 }

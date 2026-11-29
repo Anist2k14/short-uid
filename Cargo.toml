@@ -1,12 +1,12 @@
 [package]
 name = "short-uid"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 license = "Apache-2.0"
 description = "Compact 64-bit identifiers with human-readable encoding."
 readme = "README.md"
 keywords = ["uid", "uuid", "identifier", "short"]
-categories = ["data-structures"]
+categories = ["encoding", "data-structures"]
 
 [dependencies]
 rand = "0.10.4"
