@@ -3,6 +3,10 @@ name: Preprod test
 on:
   push:
     branches: [ "pre-prod" ]
+    paths:
+      - 'Cargo.toml'
+      - 'CHANGELOG.md'
+      - 'src/**'
 
 env:
   CARGO_TERM_COLOR: always
