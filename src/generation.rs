@@ -1,6 +1,6 @@
 use super::encoding::{decode, encode};
-use rand::RngExt;
-use std::num::NonZeroU64;
+use core::num::NonZeroU64;
+use rand::{RngExt, TryRng, rand_core::UnwrapErr, rngs::SysRng};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(transparent)]
@@ -21,13 +21,31 @@ impl SuID {
     /// - N - number
     /// - l - lowercase letter
     pub fn new() -> Self {
-        let mut rng = rand::rng();
-        let value = rng.random_range(
-            Self::LETTERS_COMBINATIONS..(Self::NUMBER_MAX + 1) * Self::LETTERS_COMBINATIONS,
-        );
+        let range = Self::NUMBER_MAX * Self::LETTERS_COMBINATIONS;
+        fn random_u64() -> u64 {
+            let mut rng = SysRng;
 
-        let letters = value % 26_u64.pow(5);
-        let number = value / 26_u64.pow(5);
+            loop {
+                if let Ok(value) = rng.try_next_u64() {
+                    return value;
+                }
+            }
+        }
+        let value = loop {
+            let random = random_u64();
+
+            // Rejection sampling pro rovnoměrné rozdělení.
+            let zone = u64::MAX - (u64::MAX % range);
+
+            if random < zone {
+                break random % range;
+            }
+        };
+
+        let value = value + Self::LETTERS_COMBINATIONS;
+
+        let letters = value % Self::LETTERS_COMBINATIONS;
+        let number = value / Self::LETTERS_COMBINATIONS;
 
         Self(NonZeroU64::new(encode(number, letters)).unwrap())
     }

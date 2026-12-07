@@ -1,6 +1,6 @@
 [package]
 name = "short-uid"
-version = "0.1.2"
+version = "0.2.2"
 edition = "2024"
 license = "Apache-2.0"
 description = "Compact 64-bit identifiers with human-readable encoding."
@@ -19,7 +19,7 @@ exclude = [
 ]
 
 [dependencies]
-rand = "0.10.4"
+rand = {version = "0.10.4", default-features = false, features = ["sys_rng"]}
 
 
 [dev-dependencies]
