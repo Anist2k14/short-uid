@@ -1,6 +1,6 @@
 use super::SuID;
 use super::encoding::decode;
-use std::fmt;
+use core::fmt;
 
 impl fmt::Display for SuID {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -15,11 +15,14 @@ impl fmt::Display for SuID {
 
         write!(
             f,
-            "{:02}{}-{:04}{}-{:05}",
+            "{:02}{}{}{}-{:04}{}{}-{:05}",
             number / 1_000_000_000,
-            String::from_iter(&chars[0..3]),
+            chars[0],
+            chars[1],
+            chars[2],
             number / 100_000 % 10_000,
-            String::from_iter(&chars[3..5]),
+            chars[3],
+            chars[4],
             number % 100_000
         )
     }

@@ -6,6 +6,7 @@
 - [x] Optimalization - Random NonZeroU64 generation in bits representation in one go - needs to be tested.
 - [ ] Evaluate cryptographically secure random number generation (CSPRNG)
     > ChaCha12 (base of rand) should be CSPRNG
+- [x] New - `#![no_std]` compability
 - [ ] N-API integration
 - [ ] Sorting feature on Arrays
-- [ ] Validating duplicates on Arrays
+- [x] Validating duplicates on Arrays

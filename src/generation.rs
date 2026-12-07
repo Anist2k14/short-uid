@@ -1,6 +1,6 @@
 use super::encoding::{decode, encode};
-use rand::RngExt;
-use std::num::NonZeroU64;
+use core::num::NonZeroU64;
+use rand::{TryRng, rngs::SysRng};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(transparent)]
@@ -13,21 +13,6 @@ impl SuID {
     const LETTERS_BASE: u64 = 26;
     const LETTERS_COMBINATIONS: u64 = Self::LETTERS_BASE.pow(Self::LETTERS_COUNT as u32);
 
-    #[deprecated(
-        since = "0.1.1",
-        note = "Use `new()` instead of `new_v1`. `new_v1` used to be `new()`. The new version of `new()` is fully compatible and much faster ~3,5x than the previous one."
-    )]
-    pub fn new_v1() -> Self {
-        let mut rng = rand::rng();
-
-        let number = rng.random_range(1..=Self::NUMBER_MAX);
-
-        let letters = (0..Self::LETTERS_COUNT).fold(0_u64, |n, _| {
-            n * Self::LETTERS_BASE + rng.random_range(0..Self::LETTERS_BASE)
-        });
-
-        Self(NonZeroU64::new(encode(number, letters)).unwrap())
-    }
     /// Generates new SuID (Short unique ID)
     ///
     /// - Generate random unique 16-char 64b ID with ~1,188,137,600,000,000,000 diferent possibilities
@@ -36,13 +21,31 @@ impl SuID {
     /// - N - number
     /// - l - lowercase letter
     pub fn new() -> Self {
-        let mut rng = rand::rng();
-        let value = rng.random_range(
-            Self::LETTERS_COMBINATIONS..(Self::NUMBER_MAX + 1) * Self::LETTERS_COMBINATIONS,
-        );
+        let range = Self::NUMBER_MAX * Self::LETTERS_COMBINATIONS;
+        fn random_u64() -> u64 {
+            let mut rng = SysRng;
 
-        let letters = value % 26_u64.pow(5);
-        let number = value / 26_u64.pow(5);
+            loop {
+                if let Ok(value) = rng.try_next_u64() {
+                    return value;
+                }
+            }
+        }
+        let value = loop {
+            let random = random_u64();
+
+            // Rejection sampling pro rovnoměrné rozdělení.
+            let zone = u64::MAX - (u64::MAX % range);
+
+            if random < zone {
+                break random % range;
+            }
+        };
+
+        let value = value + Self::LETTERS_COMBINATIONS;
+
+        let letters = value % Self::LETTERS_COMBINATIONS;
+        let number = value / Self::LETTERS_COMBINATIONS;
 
         Self(NonZeroU64::new(encode(number, letters)).unwrap())
     }
@@ -88,6 +91,12 @@ impl SuID {
     }
 
     pub fn number(&self) -> u64 {
-        decode(self.0.get()).0 as u64
+        decode(self.0.get()).0
+    }
+}
+
+impl Default for SuID {
+    fn default() -> Self {
+        Self::new()
     }
 }
