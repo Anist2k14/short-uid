@@ -42,18 +42,19 @@ jobs:
             exit 1
           fi
 
+      
       - name: Extract release notes
         env:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
           awk -v version="$VERSION" '
-            index($0, "## [" version "]") == 1 {
+            $0 ~ "^\\[?" version "\\]?" {
               found = 1
               print
               next
             }
 
-            found && /^## \[/ {
+            found && /^\[[0-9]+\.[0-9]+\.[0-9]+\]/ {
               exit
             }
 
