@@ -1,3 +1,4 @@
+#[allow(dead_code)]
 pub const VALID_TEST_IDS: [&str; 60] = [
     "12abc-3456de-78901",
     "23def-4567gh-89012",
@@ -60,6 +61,7 @@ pub const VALID_TEST_IDS: [&str; 60] = [
     "12abc-0000de-78901",
     "12abc-3456de-00000",
 ];
+#[allow(dead_code)]
 pub const INVALID_TEST_IDS: [&str; 46] = [
     "",
     "abc",

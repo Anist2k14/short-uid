@@ -1,6 +1,6 @@
 use super::encoding::{decode, encode};
 use core::num::NonZeroU64;
-use rand::{RngExt, TryRng, rand_core::UnwrapErr, rngs::SysRng};
+use rand::{TryRng, rngs::SysRng};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(transparent)]

@@ -21,6 +21,7 @@
 
 - Updated the `Display` implementation to use core-compatible formatting.
 - Replaced selected `std` imports with `core` equivalents to support `#![no_std]`.
+- Replaced rand dependencies relying on std
 
 ## Security
 
