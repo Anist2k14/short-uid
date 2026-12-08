@@ -35,9 +35,10 @@ let id_from_seed: SuID = generator_from_seed.generate();
 
 let slice_of_ids: &[SuID; 2] = &[id, id_from_seed];
 assert_eq!(slice_of_ids.validate_all(), true, "All ids should be valid!");
+assert_eq!(slice_of_ids.has_duplicates(), false, "There shouldn't be any duplicates.");
 
 // Still possible, but as mentioned above, it generates new instance of generator on each run, so not recommended due to overhead.
-let old_api_id:SuID = SuID::new()
+let old_api_id:SuID = SuID::new();
 
 ```
 
