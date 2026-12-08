@@ -1,9 +1,10 @@
 # short-uid
 
-**Compact, memory-efficient 64-bit identifiers for Rust.**
+**Compact, memory-efficient 64-bit identifiers for Rust, with `#![no_std]` compatibility**
 
 - `short-uid` was designed to minimize memory overhead when working with large numbers of identifiers, or performance critical systems.
 - It provides compact, human-readable identifiers stored in a single NonZeroU64, without heap allocations or additional memory overhead for optional values.
+- As those priorities are also very critical in embedded, this crate has **`#![no_std]` compatibility**
 
 ## Key-features
 

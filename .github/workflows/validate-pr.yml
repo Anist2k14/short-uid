@@ -5,6 +5,10 @@ on:
   pull_request:
     branches:
       - main
+    paths:
+      - 'Cargo.toml'
+      - 'CHANGELOG.md'
+      - 'src/**'
 
 jobs:
   validate-source:
