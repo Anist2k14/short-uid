@@ -21,7 +21,7 @@ impl SuIDGenerator {
     }
 
     /// Creates a generator from a 32-byte seed.
-    pub fn from_seed(seed: [u8; 32]) -> Self {
+    pub fn new_from_seed(seed: [u8; 32]) -> Self {
         Self {
             rng: ChaCha12Rng::from_seed(seed),
         }
