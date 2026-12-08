@@ -28,7 +28,8 @@ fn main() {
     let id: SuID = generator.generate();
 
     // For embedded developement there is need for own seed
-    let mut generator_from_seed = SuIDGenerator::new_from_seed(/* seed: [u8; 32] */);
+    let seed: [u8; 32] = [42u8; 32];
+    let mut generator_from_seed = SuIDGenerator::new_from_seed(seed);
     let id_from_seed: SuID = generator_from_seed.generate();
     
     let slice_of_ids: &[SuID; 2] = &[id, id_from_seed];
