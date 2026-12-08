@@ -20,23 +20,33 @@
 
 ```rust
 use short_uid::SuID;
+use short_uid::SuIDGenerator;
+use short_uid::ext::*;
 
 fn main() {
-    let id = SuID:new();
+    let mut generator = SuIDGenerator::new();
+    let id: SuID = generator.generate();
 
+    // For embedded developement there is need for own seed
+    let mut generator_from_seed = SuIDGenerator::new_from_seed(/* seed: [u8; 32] */);
+    let id_from_seed: SuID = generator_from_seed.generate();
+    
+    let slice_of_ids: &[SuID; 2] = &[id, id_from_seed];
+    assert_eq!(slice_of_ids.validate_all(), true, "All ids should be valid!");
+    assert_eq!(slice_of_ids.has_duplicates(), false, "There shouldn't be any duplicates.");
+    
+    assert_eq!(std::mem::size_of::<Option<SuID>>(), 8);
+    
     // Human-readable representation
     println!("ID: {id}");
-
     // Binary representation
     let bytes: [u8; 8] = id.as_bytes();
-
     // Optional identifiers
     let optional: Option<SuID> = Some(id);
 
-    assert_eq!(
-        std::mem::size_of::<Option<SuID>>(),
-        8
-    );
+    
+    // Still possible, but as mentioned above, it generates new instance of generator on each run, so not recommended due to overhead.
+    let old_api_id:SuID = SuID::new();
 }
 ```
 
