@@ -4,12 +4,13 @@ mod encoding;
 mod extension;
 mod formatting;
 mod generation;
+mod generator;
 
 /// Bulk action extensions module, works for slices and Vectors
 ///
 /// import `SuID::ext::*`
 ///
-/// # Contains:
+/// # Functions:
 /// - `has_duplicates()` for checking duplicates in given Slice &[`[SuID]`]
 /// - `contains_id()` for checking if given id is in given Slice &[`[SuID]`]
 /// - `remove_duplicates()` for removing all duplicates form given Slice &mut [`[SuID]`]
@@ -18,5 +19,5 @@ mod generation;
 pub mod ext {
     pub use crate::extension::{MutSuIDExtensions, SuIDExtensions, SuIDstrValidation};
 }
-
 pub use generation::SuID;
+pub use generator::SuIDGenerator;

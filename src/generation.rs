@@ -1,6 +1,5 @@
 use super::encoding::{decode, encode};
 use core::num::NonZeroU64;
-use rand::{TryRng, rngs::SysRng};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(transparent)]
@@ -12,6 +11,7 @@ impl SuID {
     const LETTERS_COUNT: usize = 5;
     const LETTERS_BASE: u64 = 26;
     const LETTERS_COMBINATIONS: u64 = Self::LETTERS_BASE.pow(Self::LETTERS_COUNT as u32);
+    const RANDOM_RANGE: u64 = Self::NUMBER_MAX * Self::LETTERS_COMBINATIONS;
 
     /// Generates new SuID (Short unique ID)
     ///
@@ -20,25 +20,25 @@ impl SuID {
     /// # Returns [`SuID`] in format NNlll-NNNNll-NNNNN
     /// - N - number
     /// - l - lowercase letter
+    #[cfg(feature = "sys_rng")]
     pub fn new() -> Self {
-        let range = Self::NUMBER_MAX * Self::LETTERS_COMBINATIONS;
-        fn random_u64() -> u64 {
-            let mut rng = SysRng;
+        super::generator::SuIDGenerator::new().generate()
+    }
 
-            loop {
-                if let Ok(value) = rng.try_next_u64() {
-                    return value;
-                }
-            }
-        }
+    /// Creates a SuID from a random source.
+    ///
+    /// Rejection sampling guarantees a uniform distribution.
+    pub(crate) fn from_random<F>(mut random: F) -> Self
+    where
+        F: FnMut() -> u64,
+    {
+        let threshold = Self::RANDOM_RANGE.wrapping_neg() % Self::RANDOM_RANGE;
+
         let value = loop {
-            let random = random_u64();
+            let value = random();
 
-            // Rejection sampling pro rovnoměrné rozdělení.
-            let zone = u64::MAX - (u64::MAX % range);
-
-            if random < zone {
-                break random % range;
+            if value >= threshold {
+                break value % Self::RANDOM_RANGE;
             }
         };
 
@@ -53,7 +53,6 @@ impl SuID {
     pub fn validate(value: &str) -> Option<Self> {
         let b = value.as_bytes();
 
-        // Format: NNlll-NNNNll-NNNNN
         if b.len() != 18
             || b[5] != b'-'
             || b[12] != b'-'
@@ -82,6 +81,7 @@ impl SuID {
 
         Some(Self(NonZeroU64::new(encode(number, letters)).unwrap()))
     }
+
     pub fn as_u64(&self) -> u64 {
         self.0.get()
     }
@@ -95,6 +95,7 @@ impl SuID {
     }
 }
 
+#[cfg(feature = "sys_rng")]
 impl Default for SuID {
     fn default() -> Self {
         Self::new()

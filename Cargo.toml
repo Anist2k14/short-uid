@@ -5,7 +5,7 @@ edition = "2024"
 license = "Apache-2.0"
 description = "Compact 64-bit identifiers with human-readable encoding."
 readme = "README.md"
-keywords = ["uid", "uuid", "identifier", "short"]
+keywords = ["uid", "uuid", "identifier", "short", "no_std"]
 categories = ["encoding", "data-structures"]
 repository = "https://github.com/Anist2k14/short-uid"
 homepage = "https://github.com/Anist2k14/short-uid"
@@ -19,7 +19,12 @@ exclude = [
 ]
 
 [dependencies]
-rand = {version = "0.10.4", default-features = false, features = ["sys_rng"]}
+rand_chacha = { version = "0.10", default-features = false }
+getrandom = { version = "0.4", default-features = false, features = ["sys_rng"], optional = true }
+
+[features]
+default = ["sys_rng"]
+sys_rng = ["dep:getrandom"]
 
 
 [dev-dependencies]
