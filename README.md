@@ -27,14 +27,20 @@ fn main() {
     let mut generator = SuIDGenerator::new();
     let id: SuID = generator.generate();
 
-    // For embedded developement there is need for own seed
+    // For embedded development there is need for own seed
     let seed: [u8; 32] = [42u8; 32];
     let mut generator_from_seed = SuIDGenerator::new_from_seed(seed);
     let id_from_seed: SuID = generator_from_seed.generate();
     
     let slice_of_ids: &[SuID; 2] = &[id, id_from_seed];
-    assert_eq!(slice_of_ids.validate_all(), true, "All ids should be valid!");
+    
+    let id_strings = [id.to_string(), id_from_seed.to_string()];
+    let slice_of_ids_str: &[&str] = &[&id_strings[0],&id_strings[1]];
+    
+    assert_eq!(slice_of_ids_str.validate_all(), true, "All ids should be valid!");
     assert_eq!(slice_of_ids.has_duplicates(), false, "There shouldn't be any duplicates.");
+    assert!(slice_of_ids.contains_id(id_from_seed));
+    assert!(slice_of_ids.contains_id(id));
     
     assert_eq!(std::mem::size_of::<Option<SuID>>(), 8);
     
