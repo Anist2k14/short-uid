@@ -21,3 +21,37 @@ jobs:
             echo "Only Pre-prod can be merged into main."
             exit 1
           fi
+
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Fetch main
+        run: git fetch origin main
+
+      - name: Check changelog changes
+        run: |
+          if git diff --quiet origin/main...HEAD -- CHANGELOG.md; then
+            echo "CHANGELOG.md must be updated before merging into main."
+            exit 1
+          fi
+
+          echo "CHANGELOG.md has been updated."
+
+      - name: Check Cargo version change
+        run: |
+          BASE_VERSION=$(git show origin/main:Cargo.toml | grep -m1 '^version = ' | cut -d '"' -f2)
+          HEAD_VERSION=$(grep -m1 '^version = ' Cargo.toml | cut -d '"' -f2)
+
+          if [ "$BASE_VERSION" = "$HEAD_VERSION" ]; then
+            echo "Cargo.toml version must be updated."
+            exit 1
+          fi
+
+          if ! dpkg --compare-versions "$HEAD_VERSION" gt "$BASE_VERSION"; then
+            echo "Version must be greater than $BASE_VERSION (got $HEAD_VERSION)."
+            exit 1
+          fi
+
+          echo "Version changed: $BASE_VERSION -> $HEAD_VERSION"
