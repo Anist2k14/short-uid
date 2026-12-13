@@ -2,6 +2,12 @@
 
 **Compact, memory-efficient 64-bit identifiers for Rust, with `#![no_std]` compatibility**
 
+[![License](https://img.shields.io/crates/l/short-uid.svg)](https://crates.io/crates/short-uid#license)
+[![Documentation](https://docs.rs/short-uid/badge.svg)](https://docs.rs/short-uid)
+[![Crates.io](https://img.shields.io/crates/v/short-uid.svg)](https://crates.io/crates/short-uid)
+[![`#![no_std]`](https://img.shields.io/badge/no__std-supported-brightgreen)](https://docs.rs/short-uid)
+[![Preprod test](https://github.com/Anist2k14/short-uid/actions/workflows/tests.yml/badge.svg)](https://github.com/Anist2k14/short-uid/actions/workflows/tests.yml)
+
 - `short-uid` was designed to minimize memory overhead when working with large numbers of identifiers, or performance critical systems.
 - It provides compact, human-readable identifiers stored in a single NonZeroU64, without heap allocations or additional memory overhead for optional values.
 - As those priorities are also very critical in embedded, this crate has **`#![no_std]` compatibility**
