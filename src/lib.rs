@@ -18,7 +18,9 @@ mod generator;
 /// - `validate_all()` for validating all items in the given Slice &[`[&str]`]
 ///
 pub mod ext {
-    pub use crate::extension::{MutSuIDExtensions, SuIDExtensions, SuIDstrValidation};
+    pub use crate::extension::{
+        MutOptSuIDExtensions, MutSuIDExtensions, SuIDExtensions, SuIDstrValidation,
+    };
 }
 pub use generation::SuID;
 pub use generator::SuIDGenerator;
