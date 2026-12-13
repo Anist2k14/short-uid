@@ -27,7 +27,10 @@ fn main() {
     let mut generator = SuIDGenerator::new();
     let id: SuID = generator.generate();
 
-    // For embedded development there is need for own seed
+    // For production use, either use SuIDGenerator::new() on platforms 
+    // supported by its default random source, or provide a seed obtained
+    // from a suitable entropy source (e.g. CSPRNG or hardware RNG).
+    // A fixed seed is suitable for reproducible examples and testing only.
     let seed: [u8; 32] = [42u8; 32];
     let mut generator_from_seed = SuIDGenerator::new_from_seed(seed);
     let id_from_seed: SuID = generator_from_seed.generate();
@@ -54,6 +57,28 @@ fn main() {
     
     // Still possible, but as mentioned above, it generates new instance of generator on each run, so not recommended due to overhead.
     let old_api_id:SuID = SuID::new();
+
+    let mut example_of_array: [Option<SuID>; 16] = [None; 16];  
+
+    for &suid in slice_of_ids {
+        if let Some(index) = example_of_array.index_of_none() {
+            example_of_array[index] = Some(suid);
+        } else {
+            panic!("Your array is already filled!");
+        }
+    }
+    
+    if let Some(index) = example_of_array.index_of_none() {
+        example_of_array[index] = Some(old_api_id);
+    } else {
+        panic!("Your array is already filled!");
+    }
+
+    example_of_array.remove_duplicates();
+    // has_duplicates() for [Option<SuID>] doesn't consider multiple None as duplicates! That's critical feature.
+    assert_eq!(example_of_array.has_duplicates(), false, "There shouldn't be any duplicates.");
+    
+    
 }
 ```
 

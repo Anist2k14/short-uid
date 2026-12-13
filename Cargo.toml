@@ -1,11 +1,11 @@
 [package]
 name = "short-uid"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2024"
 license = "Apache-2.0"
 description = "Compact 64-bit identifiers with human-readable encoding."
 readme = "README.md"
-keywords = ["uid", "uuid", "identifier", "short", "no_std"]
+keywords = ["uid", "uuid", "identifier", "short", "no_std", "id"]
 categories = ["encoding", "data-structures"]
 repository = "https://github.com/Anist2k14/short-uid"
 homepage = "https://github.com/Anist2k14/short-uid"
