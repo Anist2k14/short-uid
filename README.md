@@ -88,6 +88,28 @@ fn main() {
 }
 ```
 
+### Sort and deduplicate in place
+
+Use `sort_and_dedup()` when you don't need to preserve the original order. It
+sorts by the packed `SuID` value and returns the sorted, unique prefix without
+allocating. For a plain slice, only that prefix is the result. For an optional
+slice, the prefix contains only `Some` values and the remaining slots become
+`None`. Use `remove_duplicates()` to preserve first-occurrence order.
+
+```rust
+use short_uid::{SuID, ext::*};
+
+let a = SuID::validate("00aaa-0000aa-00001").unwrap();
+let b = SuID::validate("00aaa-0000aa-00002").unwrap();
+
+let mut ids = [b, a, b];
+assert_eq!(ids.sort_and_dedup(), &[a, b]);
+
+let mut slots = [Some(b), None, Some(a), Some(b)];
+assert_eq!(slots.sort_and_dedup(), &[Some(a), Some(b)]);
+assert_eq!(slots, [Some(a), Some(b), None, None]);
+```
+
 ## Identifier Format
 
 ```text

@@ -1,6 +1,6 @@
 [package]
 name = "short-uid"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2024"
 license = "Apache-2.0"
 description = "Compact 64-bit identifiers with human-readable encoding."
