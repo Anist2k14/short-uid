@@ -1,7 +1,7 @@
 use super::encoding::{decode, encode};
 use core::num::NonZeroU64;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[repr(transparent)]
 pub struct SuID(NonZeroU64);
 
